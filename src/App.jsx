@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, lazy, Suspense } from 'react'
 import { MotionConfig } from 'motion/react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
@@ -11,13 +11,14 @@ import { SNOW } from './constants'
 import Download from './components/Download'
 import Footer from './components/Footer'
 import Background from './components/Background'
-import HelpModal from './components/HelpModal'
+const HelpModal = lazy(() => import('./components/HelpModal'))
 import Releases from './components/Releases'
 import { ReleaseProvider } from './release'
 
 export default function App() {
   const [help, setHelp] = useState(false)
-  const openHelp = useCallback(() => setHelp(true), [])
+  const [helpSeen, setHelpSeen] = useState(false)
+  const openHelp = useCallback(() => { setHelpSeen(true); setHelp(true) }, [])
   const closeHelp = useCallback(() => setHelp(false), [])
   return (
     <ReleaseProvider>
@@ -29,7 +30,7 @@ export default function App() {
       <Nav onHelp={openHelp} />
       <main><Hero /><Features /><Showcase /><Wallpapers /><Releases /><Download /></main>
       <Footer onHelp={openHelp} />
-      <HelpModal open={help} onClose={closeHelp} />
+      {helpSeen && <Suspense fallback={null}><HelpModal open={help} onClose={closeHelp} /></Suspense>}
     </MotionConfig>
     </ReleaseProvider>
   )

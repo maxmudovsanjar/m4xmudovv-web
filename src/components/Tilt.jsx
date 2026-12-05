@@ -1,22 +1,47 @@
-import { useRef } from 'react'
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
+import { useEffect, useRef } from 'react'
 
-// Mouse-driven 3D tilt. `deep` keeps children in 3D space so they can sit at different depths.
+const clamp = (v) => Math.max(-1, Math.min(1, v))
+
+// 3D tilt driven by mouse, touch or device orientation, plus a gentle idle sway (CSS, compositor-only)
+// so every device sees depth. One rAF loop that sleeps when settled, off-screen or reduced-motion.
 export default function Tilt({ children, max = 8, deep = false, className = '' }) {
-  const ref = useRef(null)
-  const mx = useMotionValue(0), my = useMotionValue(0)
-  const sx = useSpring(mx, { stiffness: 110, damping: 16 }), sy = useSpring(my, { stiffness: 110, damping: 16 })
-  const rotY = useTransform(sx, [-0.5, 0.5], [-max, max])
-  const rotX = useTransform(sy, [-0.5, 0.5], [max, -max])
-  const move = (e) => {
-    if (e.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const r = ref.current.getBoundingClientRect()
-    mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5)
-  }
-  const reset = () => { mx.set(0); my.set(0) }
+  const box = useRef(null), el = useRef(null)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const b = box.current, t = el.current
+    let rect = null, tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, visible = false
+    const step = () => {
+      cx += (tx - cx) * 0.16; cy += (ty - cy) * 0.16
+      const done = Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002
+      if (done) { cx = tx; cy = ty }
+      t.style.transform = `rotateX(${(-cy * max).toFixed(2)}deg) rotateY(${(cx * max).toFixed(2)}deg)`
+      raf = done ? 0 : requestAnimationFrame(step)
+    }
+    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(step) }
+    const move = (e) => {
+      if (!rect) rect = b.getBoundingClientRect() // measured once, not on every move
+      tx = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1); ty = clamp(((e.clientY - rect.top) / rect.height) * 2 - 1); kick()
+    }
+    const leave = () => { tx = 0; ty = 0; kick() }
+    const enter = () => { rect = b.getBoundingClientRect() }
+    const drop = () => { rect = null }
+    const orient = (e) => { if (e.gamma == null || !visible) return; tx = clamp(e.gamma / 25); ty = clamp((e.beta - 50) / 25); kick() }
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (!visible) { cancelAnimationFrame(raf); raf = 0 } }, { rootMargin: '100px' })
+    io.observe(b)
+    b.addEventListener('pointerenter', enter); b.addEventListener('pointermove', move, { passive: true })
+    b.addEventListener('pointerleave', leave); b.addEventListener('pointercancel', leave)
+    window.addEventListener('scroll', drop, { passive: true }); window.addEventListener('resize', drop)
+    const gyro = window.matchMedia('(pointer: coarse)').matches && 'DeviceOrientationEvent' in window && typeof DeviceOrientationEvent.requestPermission !== 'function'
+    if (gyro) window.addEventListener('deviceorientation', orient, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf); io.disconnect()
+      b.removeEventListener('pointerenter', enter); b.removeEventListener('pointermove', move); b.removeEventListener('pointerleave', leave); b.removeEventListener('pointercancel', leave)
+      window.removeEventListener('scroll', drop); window.removeEventListener('resize', drop); window.removeEventListener('deviceorientation', orient)
+    }
+  }, [max])
   return (
-    <div ref={ref} style={{ perspective: 1400 }} onPointerMove={move} onPointerLeave={reset} className={className}>
-      <motion.div className="relative" style={{ rotateX: rotX, rotateY: rotY, transformStyle: deep ? 'preserve-3d' : 'flat' }}>{children}</motion.div>
+    <div ref={box} style={{ perspective: 1400, touchAction: 'pan-y' }} className={className}>
+      <div ref={el} className="tilt-sway relative" style={{ transformStyle: deep ? 'preserve-3d' : 'flat' }}>{children}</div>
     </div>
   )
 }

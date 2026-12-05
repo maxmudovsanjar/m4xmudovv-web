@@ -7,7 +7,7 @@ const fmt = (iso) => (iso ? new Date(iso).toLocaleDateString('en-US', { year: 'n
 export default function Releases() {
   const { status, version, publishedAt, releaseUrl, history } = useRelease()
   return (
-    <section id="releases" className="mx-auto max-w-[1100px] px-5 py-24">
+    <section id="releases" className="cv-auto mx-auto max-w-[1100px] px-5 py-24">
       <Reveal className="glass rounded-[2rem] p-8 sm:p-12">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div>

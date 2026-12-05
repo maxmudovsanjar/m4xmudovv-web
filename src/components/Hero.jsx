@@ -41,9 +41,9 @@ export default function Hero() {
             <AppPreview src={SCREENS[0].src} alt={SCREENS[0].alt} priority />
             {chips.map(([Icon, label, pos, z, delay], i) => (
               <div key={label} className={`absolute hidden lg:block ${pos}`} style={{ transform: `translateZ(${z}px)` }}>
-                <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 5 + i, repeat: Infinity, ease: 'easeInOut', delay }} className="glass-flat flex items-center gap-2 rounded-full px-4 py-2.5 text-sm text-white/90">
+                <div style={{ animationDuration: `${5 + i}s`, animationDelay: `${delay}s` }} className="float-y glass-flat flex items-center gap-2 rounded-full px-4 py-2.5 text-sm text-white/90">
                   <Icon size={15} />{label}
-                </motion.div>
+                </div>
               </div>
             ))}
           </Tilt>

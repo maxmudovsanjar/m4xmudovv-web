@@ -9,7 +9,7 @@ export default function Showcase() {
   const [id, setId] = useState(SCREENS[0].id)
   const cur = SCREENS.find((s) => s.id === id)
   return (
-    <section id="showcase" className="relative overflow-hidden px-5 py-28 sm:py-36">
+    <section id="showcase" className="cv-auto relative overflow-hidden px-5 py-28 sm:py-36">
       <div className="mx-auto max-w-[1360px]">
         <Reveal className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-white/45">The app</p>
@@ -26,7 +26,7 @@ export default function Showcase() {
             ))}
           </div>
           <Tilt max={4} className="mx-auto max-w-[1240px]">
-            <div className="absolute -inset-10 -z-10 rounded-full bg-white/[0.06] blur-3xl" />
+            <div aria-hidden="true" className="absolute -inset-16 -z-10 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,.07), transparent)' }} />
             <div className="glass rounded-[1.75rem] p-2">
               <AnimatePresence mode="wait">
                 <motion.img key={cur.id} src={cur.src} alt={cur.alt} width="1600" height="900" loading="lazy" decoding="async" initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} className="block h-auto w-full rounded-[1.25rem]" />

@@ -20,7 +20,7 @@ function Marquee({ items, reverse = false }) {
 
 export default function Wallpapers() {
   return (
-    <section id="wallpapers" className="relative overflow-hidden py-28 sm:py-36">
+    <section id="wallpapers" className="cv-auto relative overflow-hidden py-28 sm:py-36">
       <Reveal className="mx-auto max-w-2xl px-5 text-center">
         <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-white/45">Wallpapers</p>
         <Heading className="text-4xl font-semibold tracking-tight sm:text-6xl">Get more wallpapers.</Heading>

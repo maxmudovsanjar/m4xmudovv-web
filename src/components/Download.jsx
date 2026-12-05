@@ -9,9 +9,9 @@ import { useRelease, versionText } from '../release'
 export default function Download() {
   const { version, status } = useRelease()
   return (
-    <section id="download" className="px-5 py-24">
+    <section id="download" className="cv-auto px-5 py-24">
       <Reveal className="glass relative mx-auto max-w-[1100px] overflow-hidden rounded-[2rem] px-6 py-20 text-center sm:py-28">
-        <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-white/10 blur-[100px]" aria-hidden="true" />
+        <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[40rem] -translate-x-1/2" style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,.13), transparent)' }} aria-hidden="true" />
         <Tilt max={18} className="relative mx-auto mb-8 w-56">
           <img src="/logo-mark.webp" width="224" height={Math.round(224 / LOGO_RATIO)} alt="m4xmudovv logo" className="mx-auto drop-shadow-[0_10px_40px_rgba(255,255,255,0.25)]" />
         </Tilt>
