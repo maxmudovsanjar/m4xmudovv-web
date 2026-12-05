@@ -1,7 +1,7 @@
 import Logo from './Logo'
 import { REPO_URL } from '../constants'
 import { useRelease, versionText } from '../release'
-export default function Footer({ onHelp }) {
+export default function Footer({ onHelp, fx, onToggleFx }) {
   const { version } = useRelease()
   const links = [['Home', '#home'], ['Features', '#features'], ['Download', '#download']]
   return (
@@ -10,6 +10,7 @@ export default function Footer({ onHelp }) {
         <Logo size={24} />
         <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
           {links.map(([l, h]) => <li key={l}><a href={h} className="transition hover:text-white">{l}</a></li>)}
+          <li><button onClick={onToggleFx} aria-pressed={fx} className="transition hover:text-white">Effects: {fx ? 'On' : 'Off'}</button></li>
           <li><button onClick={onHelp} className="transition hover:text-white">Help</button></li>
           <li><a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">GitHub</a></li>
         </ul>

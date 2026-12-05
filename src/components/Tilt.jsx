@@ -3,11 +3,10 @@ import { useEffect, useRef } from 'react'
 const clamp = (v) => Math.max(-1, Math.min(1, v))
 
 // 3D tilt driven by mouse, touch or device orientation, plus a gentle idle sway (CSS, compositor-only)
-// so every device sees depth. One rAF loop that sleeps when settled, off-screen or reduced-motion.
+// so every device sees depth. One rAF loop that sleeps when settled or off-screen.
 export default function Tilt({ children, max = 8, deep = false, className = '' }) {
   const box = useRef(null), el = useRef(null)
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const b = box.current, t = el.current
     let rect = null, tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, visible = false
     const step = () => {
@@ -18,14 +17,16 @@ export default function Tilt({ children, max = 8, deep = false, className = '' }
       raf = done ? 0 : requestAnimationFrame(step)
     }
     const kick = () => { if (!raf && visible) raf = requestAnimationFrame(step) }
+    const off = () => document.documentElement.classList.contains('no-fx')
     const move = (e) => {
+      if (off()) return
       if (!rect) rect = b.getBoundingClientRect() // measured once, not on every move
       tx = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1); ty = clamp(((e.clientY - rect.top) / rect.height) * 2 - 1); kick()
     }
     const leave = () => { tx = 0; ty = 0; kick() }
     const enter = () => { rect = b.getBoundingClientRect() }
     const drop = () => { rect = null }
-    const orient = (e) => { if (e.gamma == null || !visible) return; tx = clamp(e.gamma / 25); ty = clamp((e.beta - 50) / 25); kick() }
+    const orient = (e) => { if (e.gamma == null || !visible || off()) return; tx = clamp(e.gamma / 25); ty = clamp((e.beta - 50) / 25); kick() }
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (!visible) { cancelAnimationFrame(raf); raf = 0 } }, { rootMargin: '100px' })
     io.observe(b)
     b.addEventListener('pointerenter', enter); b.addEventListener('pointermove', move, { passive: true })

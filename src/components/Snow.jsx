@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react'
 
-// Light falling snow on a canvas. Skipped entirely when the visitor prefers reduced motion.
+// Light falling snow on a canvas. Turned off with the Effects switch in the footer.
 export default function Snow() {
   const ref = useRef(null)
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return
     const c = ref.current, ctx = c.getContext('2d')
     let w, h, raf, flakes = []
     const mk = (top) => ({ x: Math.random() * w, y: top ? -10 : Math.random() * h, r: 0.8 + Math.random() * 2.2, s: 0.25 + Math.random() * 0.7, d: Math.random() * 6.28, o: 0.35 + Math.random() * 0.5 })

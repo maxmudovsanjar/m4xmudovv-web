@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react'
 import { BG_VIDEO } from '../constants'
 
-// Video plays only on wide screens, without reduced-motion or data-saver, and starts after the page has loaded.
+// Video plays only on wide screens, without data-saver, and starts after the page has loaded.
 function useCanPlay() {
   const [ok, setOk] = useState(false)
   useEffect(() => {
     const wide = window.matchMedia('(min-width: 768px)')
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setOk(wide.matches && !calm.matches && !navigator.connection?.saveData)
-    update(); wide.addEventListener('change', update); calm.addEventListener('change', update)
-    return () => { wide.removeEventListener('change', update); calm.removeEventListener('change', update) }
+    const update = () => setOk(wide.matches && !navigator.connection?.saveData)
+    update(); wide.addEventListener('change', update)
+    return () => { wide.removeEventListener('change', update) }
   }, [])
   return ok
 }
