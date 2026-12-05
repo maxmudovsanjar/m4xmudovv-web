@@ -17,3 +17,4 @@ export const SCREENS = [
 export const BG_VIDEO = { webm: '/bg.webm', mp4: '/bg.mp4', poster: '/bg-poster.jpg' }
 export const SUPPORT_EMAIL = 'sanjarplus14@gmail.com'
 export const TELEGRAM_URL = 'https://t.me/m4xmudovvv'
+export const SNOW = true // winter snow effect; set to false to turn it off

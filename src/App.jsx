@@ -6,6 +6,8 @@ import Features from './components/Features'
 import Showcase from './components/Showcase'
 import Wallpapers from './components/Wallpapers'
 import ScrollProgress from './components/ScrollProgress'
+import Snow from './components/Snow'
+import { SNOW } from './constants'
 import Download from './components/Download'
 import Footer from './components/Footer'
 import Background from './components/Background'
@@ -22,6 +24,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a href="#features" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-black">Skip to content</a>
       <ScrollProgress />
+      {SNOW && <Snow />}
       <Background />
       <Nav onHelp={openHelp} />
       <main><Hero /><Features /><Showcase /><Wallpapers /><Releases /><Download /></main>

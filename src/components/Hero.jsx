@@ -3,6 +3,7 @@ import { ArrowDown, Heart, Monitor, Layers } from 'lucide-react'
 import DownloadButton from './DownloadButton'
 import AppPreview from './AppPreview'
 import Tilt from './Tilt'
+import SnowWords from './SnowWords'
 import { SCREENS } from '../constants'
 import { useRelease, versionText } from '../release'
 
@@ -21,8 +22,8 @@ export default function Hero() {
       <div className="mx-auto max-w-[1360px] text-center">
         <motion.p {...line(0.1)} className="glass mx-auto mb-6 inline-flex rounded-full px-4 py-1.5 text-xs text-white/70">Live Wallpaper Application for Windows</motion.p>
         <h1 className="text-[2.75rem] font-semibold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl xl:text-[8.5rem]">
-          <motion.span className="block" {...line(0.2)}>Your Desktop.</motion.span>
-          <motion.span className="block shine" {...line(0.35)}>Your Atmosphere.</motion.span>
+          <motion.span className="block" {...line(0.2)}><SnowWords text="Your Desktop." delay={1.2} /></motion.span>
+          <motion.span className="block" {...line(0.35)}><SnowWords text="Your Atmosphere." delay={1.4} inner="shine" /></motion.span>
         </h1>
         <motion.p {...line(0.55)} className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
           Transform your desktop with stunning live and static wallpapers. A cleaner, more personal Windows experience.
