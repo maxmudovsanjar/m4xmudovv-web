@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { m, AnimatePresence } from 'motion/react'
 import { X, Send, Check } from 'lucide-react'
 import { SUPPORT_EMAIL } from '../constants'
 import { useRelease } from '../release'
@@ -41,8 +41,8 @@ export default function HelpModal({ open, onClose }) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-[70] grid place-items-center bg-black/65 px-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-          <motion.div role="dialog" aria-modal="true" aria-labelledby="help-title" initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.98 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} className="glass w-full max-w-md rounded-3xl p-6 sm:p-8">
+        <m.div className="fixed inset-0 z-[70] grid place-items-center bg-black/65 px-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+          <m.div role="dialog" aria-modal="true" aria-labelledby="help-title" initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.98 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} className="glass w-full max-w-md rounded-3xl p-6 sm:p-8">
             <div className="mb-6 flex items-start justify-between">
               <div><h2 id="help-title" className="text-2xl font-semibold tracking-tight">Help</h2><p className="mt-1 text-sm text-white/55">Question or problem? Send us a message.</p></div>
               <button onClick={onClose} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-white"><X size={18} /></button>
@@ -59,8 +59,8 @@ export default function HelpModal({ open, onClose }) {
                 <button disabled={state === 'sending'} className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-3.5 text-[15px] font-medium text-black transition hover:bg-white/85 disabled:opacity-60"><Send size={16} />{state === 'sending' ? 'Sending…' : 'Send message'}</button>
               </form>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

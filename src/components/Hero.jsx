@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { m } from 'motion/react'
 import { ArrowDown, Heart, Monitor, Layers } from 'lucide-react'
 import DownloadButton from './DownloadButton'
 import AppPreview from './AppPreview'
@@ -20,22 +20,22 @@ export default function Hero() {
   return (
     <section id="home" className="relative overflow-hidden px-5 pb-24 pt-32 sm:pt-40">
       <div className="mx-auto max-w-[1360px] text-center">
-        <motion.p {...line(0.1)} className="glass mx-auto mb-6 inline-flex rounded-full px-4 py-1.5 text-xs text-white/70">Live Wallpaper Application for Windows</motion.p>
+        <m.p {...line(0.1)} className="glass-soft mx-auto mb-6 inline-flex rounded-full px-4 py-1.5 text-xs text-white/70">Live Wallpaper Application for Windows</m.p>
         <h1 className="text-[2.75rem] font-semibold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl xl:text-[8.5rem]">
-          <motion.span className="block" {...line(0.2)}><SnowWords text="Your Desktop." delay={1.2} /></motion.span>
-          <motion.span className="block" {...line(0.35)}><SnowWords text="Your Atmosphere." delay={1.4} inner="shine" /></motion.span>
+          <m.span className="block" {...line(0.2)}><SnowWords text="Your Desktop." delay={1.2} /></m.span>
+          <m.span className="block" {...line(0.35)}><SnowWords text="Your Atmosphere." delay={1.4} inner="shine" /></m.span>
         </h1>
-        <motion.p {...line(0.55)} className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
+        <m.p {...line(0.55)} className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
           Transform your desktop with stunning live and static wallpapers. A cleaner, more personal Windows experience.
-        </motion.p>
-        <motion.div {...line(0.7)} className="mx-auto mt-9 flex w-full max-w-md flex-col items-center gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+        </m.p>
+        <m.div {...line(0.7)} className="mx-auto mt-9 flex w-full max-w-md flex-col items-center gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <DownloadButton className="w-full sm:w-auto" />
-          <a href="#features" className="glass group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] text-white/90 transition hover:bg-white/10 sm:w-auto">
+          <a href="#features" className="glass-soft group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] text-white/90 transition hover:bg-white/10 sm:w-auto">
             Explore Features <ArrowDown size={16} className="transition-transform group-hover:translate-y-0.5" />
           </a>
-        </motion.div>
-        <motion.p {...line(0.85)} className="mt-5 text-sm text-white/45">Windows 10 &amp; 11 · {versionText(version)}</motion.p>
-        <motion.div initial={{ opacity: 0, y: 80, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.2, delay: 1, ease }} className="relative mx-auto mt-14 max-w-[1180px] text-left">
+        </m.div>
+        <m.p {...line(0.85)} className="mt-5 text-sm text-white/45">Windows 10 &amp; 11 · {versionText(version)}</m.p>
+        <m.div initial={{ opacity: 0, y: 80, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.2, delay: 1, ease }} className="relative mx-auto mt-14 max-w-[1180px] text-left">
           <Tilt max={7} deep>
             <div aria-hidden="true" className="glass-flat absolute inset-x-8 -bottom-8 top-10 hidden rounded-3xl opacity-60 md:block" style={{ transform: 'translateZ(-70px)' }} />
             <AppPreview src={SCREENS[0].src} alt={SCREENS[0].alt} priority />
@@ -47,7 +47,7 @@ export default function Hero() {
               </div>
             ))}
           </Tilt>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

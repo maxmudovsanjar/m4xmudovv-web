@@ -35,3 +35,4 @@ p { text-wrap: pretty; }
 .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 @media (max-width: 767px) { .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(22, 22, 25, 0.78); } }
 .no-fx .float-y, .no-fx .tilt-sway, .no-fx .grid-move, .no-fx .drift, .no-fx .marquee, .no-fx .shine { animation: none !important; }
+.glass-soft { background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03) 55%, rgba(255,255,255,.06)), rgba(10,10,12,.55); border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 20px 50px -20px rgba(0,0,0,.7); }

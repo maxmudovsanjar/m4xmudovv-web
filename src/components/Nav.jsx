@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { m, AnimatePresence } from 'motion/react'
 import { Menu, X, Send } from 'lucide-react'
 import Logo from './Logo'
 import { NAV, TELEGRAM_URL } from '../constants'
@@ -12,7 +12,7 @@ export default function Nav({ onHelp }) {
   const [open, setOpen] = useState(false)
   const { downloadUrl, releaseUrl } = useRelease()
   return (
-    <motion.header initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
+    <m.header initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
       <nav aria-label="Main" className="glass mx-auto flex h-14 max-w-[1100px] items-center justify-between rounded-full pl-4 pr-2 sm:pl-5">
         <a href="#home" aria-label="m4xmudovv home"><Logo size={30} /></a>
         <ul className="hidden items-center gap-7 lg:flex">
@@ -27,12 +27,12 @@ export default function Nav({ onHelp }) {
       </nav>
       <AnimatePresence>
         {open && (
-          <motion.ul initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="glass mx-auto mt-2 max-w-[1100px] rounded-3xl px-5 lg:hidden">
+          <m.ul initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="glass mx-auto mt-2 max-w-[1100px] rounded-3xl px-5 lg:hidden">
             {NAV.map(([l, h]) => <li key={l}><a href={h} onClick={() => setOpen(false)} className="block border-b border-white/10 py-4 text-lg">{l}</a></li>)}
             <li><button onClick={() => { setOpen(false); onHelp() }} className="block w-full py-4 text-left text-lg">Help</button></li>
-          </motion.ul>
+          </m.ul>
         )}
       </AnimatePresence>
-    </motion.header>
+    </m.header>
   )
 }

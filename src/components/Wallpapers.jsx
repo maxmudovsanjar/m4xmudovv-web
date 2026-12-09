@@ -1,5 +1,5 @@
 import { Send } from 'lucide-react'
-import { motion } from 'motion/react'
+import { m } from 'motion/react'
 import Reveal from './Reveal'
 import Heading from './Heading'
 import { TELEGRAM_URL } from '../constants'
@@ -25,9 +25,9 @@ export default function Wallpapers() {
         <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-white/45">Wallpapers</p>
         <Heading className="text-4xl font-semibold tracking-tight sm:text-6xl">Get more wallpapers.</Heading>
         <p className="mt-5 text-white/55">New wallpapers are shared on Telegram. Grab them there, then import them into m4xmudovv.</p>
-        <motion.a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="glass mt-9 inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] text-white transition hover:bg-white/10">
+        <m.a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="glass-soft mt-9 inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] text-white transition hover:bg-white/10">
           <Send size={17} strokeWidth={1.75} /> Open Telegram channel
-        </motion.a>
+        </m.a>
       </Reveal>
       <Reveal className="mt-16 space-y-4" y={40}>
         <Marquee items={files('a')} />
