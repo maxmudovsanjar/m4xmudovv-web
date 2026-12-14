@@ -1,30 +1,77 @@
-import { Film, Image, Library, FolderInput, Play, LayoutPanelLeft } from 'lucide-react'
+import { Film, SlidersHorizontal, Library, Heart, FolderInput, Monitor } from 'lucide-react'
 import Reveal from './Reveal'
 import Heading from './Heading'
 
-
 const items = [
-  [Film, 'Live Wallpapers', 'Bring your desktop to life with moving backgrounds.'],
-  [Image, 'Static Wallpapers', 'Prefer stillness? Use your favorite images as they are.'],
-  [Library, 'Personal Wallpaper Library', 'Keep your wallpapers together in one place.'],
-  [FolderInput, 'Easy Wallpaper Import', 'Add your own files to your library.'],
-  [Play, 'Video Wallpaper Playback', 'Play video files as your desktop background.'],
-  [LayoutPanelLeft, 'Simple and Clean Interface', 'Everything is easy to find. Nothing gets in the way.'],
+  {
+    Icon: Film,
+    title: 'Live Video Wallpapers',
+    description: 'Run smooth, looping video backgrounds directly on your Windows 10 & 11 desktop.',
+  },
+  {
+    Icon: SlidersHorizontal,
+    title: 'Playback & Fit Controls',
+    description: 'Adjust volume, playback speed, and screen fit mode right from the wallpaper inspector.',
+  },
+  {
+    Icon: Library,
+    title: 'Searchable Library',
+    description: 'Find any live wallpaper quickly and preview playback with timeline scrubbing before applying.',
+  },
+  {
+    Icon: Heart,
+    title: 'Favorites & Playlists',
+    description: 'Bookmark your favorite scenes and group live wallpapers into custom playlists.',
+  },
+  {
+    Icon: FolderInput,
+    title: 'One-Click Local Import',
+    description: 'Import your own video files with automatic resolution, duration, and file-size details.',
+  },
+  {
+    Icon: Monitor,
+    title: 'Clean Native Experience',
+    description: 'Built on .NET 8 and WPF for a responsive interface with built-in update checks.',
+  },
 ]
 
 export default function Features() {
   return (
-    <section id="features" className="mx-auto max-w-[1360px] px-5 py-28 sm:py-36">
-      <Reveal><p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-white/45">Features</p>
-        <Heading className="max-w-2xl text-4xl font-semibold tracking-tight sm:text-6xl">Everything your desktop needs.</Heading></Reveal>
-      <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map(([Icon, t, d], i) => (
-          <Reveal key={t} delay={(i % 3) * 0.08} y={20} className="h-full">
-            <div onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`) }} className="group relative h-full min-h-[200px] glass-soft overflow-hidden rounded-3xl p-8">
-              <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: "radial-gradient(320px circle at var(--x,50%) var(--y,50%), rgba(255,255,255,0.09), transparent 60%)" }} />
-              <span className="mb-10 grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.06]"><Icon size={19} className="text-white/85" strokeWidth={1.5} /></span>
-              <h3 className="text-lg font-medium">{t}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/45">{d}</p>
+    <section id="features" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-20 sm:py-28">
+      <Reveal className="max-w-2xl">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Features</p>
+        <Heading className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-5xl">
+          Built for live wallpapers.
+        </Heading>
+        <p className="mt-4 text-base leading-relaxed text-white/65 sm:text-lg">
+          Everything you need to manage, preview, and run animated desktop backgrounds without unnecessary bloat.
+        </p>
+      </Reveal>
+
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(({ Icon, title, description }, i) => (
+          <Reveal key={title} delay={(i % 3) * 0.05} y={14} className="h-full">
+            <div
+              onMouseMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect()
+                e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
+                e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
+              }}
+              className="surface group relative flex h-full flex-col overflow-hidden rounded-2xl p-7 transition-colors duration-200 hover:border-white/20"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                style={{
+                  background:
+                    'radial-gradient(280px circle at var(--x,50%) var(--y,50%), rgba(255,255,255,0.065), transparent 65%)',
+                }}
+              />
+              <span className="relative mb-6 grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-white/[0.05] text-white/90">
+                <Icon size={20} strokeWidth={1.65} />
+              </span>
+              <h3 className="relative text-[17px] font-semibold tracking-[-0.01em] text-white">{title}</h3>
+              <p className="relative mt-2.5 text-sm leading-relaxed text-white/65">{description}</p>
             </div>
           </Reveal>
         ))}

@@ -1,52 +1,84 @@
 import { m } from 'motion/react'
-import { ArrowDown, Heart, Monitor, Layers } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import DownloadButton from './DownloadButton'
 import AppPreview from './AppPreview'
-import Tilt from './Tilt'
-import SnowWords from './SnowWords'
 import { SCREENS } from '../constants'
 import { useRelease, versionText } from '../release'
 
 const ease = [0.22, 1, 0.36, 1]
-const line = (d) => ({ initial: { opacity: 0, y: 40, filter: 'blur(8px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' }, transition: { duration: 0.9, delay: d, ease } })
-const chips = [
-  [Heart, 'Favorites', 'left-[-2rem] top-[22%]', 90, 0],
-  [Monitor, 'Set as Wallpaper', 'right-[-1.5rem] top-[8%]', 130, 1.2],
-  [Layers, 'Playlists', 'right-[6%] bottom-[-1.5rem]', 70, 2.2],
-]
 
 export default function Hero() {
   const { version } = useRelease()
+
   return (
-    <section id="home" className="relative overflow-hidden px-5 pb-24 pt-32 sm:pt-40">
-      <div className="mx-auto max-w-[1360px] text-center">
-        <m.p {...line(0.1)} className="glass-soft mx-auto mb-6 inline-flex rounded-full px-4 py-1.5 text-xs text-white/70">Live Wallpaper Application for Windows</m.p>
-        <h1 className="text-[2.75rem] font-semibold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl xl:text-[8.5rem]">
-          <m.span className="block" {...line(0.2)}><SnowWords text="Your Desktop." delay={1.2} /></m.span>
-          <m.span className="block" {...line(0.35)}><SnowWords text="Your Atmosphere." delay={1.4} inner="shine" /></m.span>
-        </h1>
-        <m.p {...line(0.55)} className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
-          Transform your desktop with stunning live and static wallpapers. A cleaner, more personal Windows experience.
-        </m.p>
-        <m.div {...line(0.7)} className="mx-auto mt-9 flex w-full max-w-md flex-col items-center gap-3 sm:max-w-none sm:flex-row sm:justify-center">
-          <DownloadButton className="w-full sm:w-auto" />
-          <a href="#features" className="glass-soft group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] text-white/90 transition hover:bg-white/10 sm:w-auto">
-            Explore Features <ArrowDown size={16} className="transition-transform group-hover:translate-y-0.5" />
+    <section id="home" className="relative px-5 pb-20 pt-28 sm:pb-28 sm:pt-36">
+      <div className="mx-auto max-w-[1160px] text-center">
+        <m.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease }}
+        >
+          <a
+            href="#releases"
+            className="pill-btn mx-auto mb-7 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-white/80 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span>Live Wallpaper App for Windows 10 &amp; 11</span>
+            {version && <span className="text-white/45">· v{version}</span>}
           </a>
         </m.div>
-        <m.p {...line(0.85)} className="mt-5 text-sm text-white/45">Windows 10 &amp; 11 · {versionText(version)}</m.p>
-        <m.div initial={{ opacity: 0, y: 80, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.2, delay: 1, ease }} className="relative mx-auto mt-14 max-w-[1180px] text-left">
-          <Tilt max={7} deep>
-            <div aria-hidden="true" className="glass-flat absolute inset-x-8 -bottom-8 top-10 hidden rounded-3xl opacity-60 md:block" style={{ transform: 'translateZ(-70px)' }} />
-            <AppPreview src={SCREENS[0].src} alt={SCREENS[0].alt} priority />
-            {chips.map(([Icon, label, pos, z, delay], i) => (
-              <div key={label} className={`absolute hidden lg:block ${pos}`} style={{ transform: `translateZ(${z}px)` }}>
-                <div style={{ animationDuration: `${5 + i}s`, animationDelay: `${delay}s` }} className="float-y glass-flat flex items-center gap-2 rounded-full px-4 py-2.5 text-sm text-white/90">
-                  <Icon size={15} />{label}
-                </div>
-              </div>
-            ))}
-          </Tilt>
+
+        <m.h1
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.06, ease }}
+          className="mx-auto max-w-4xl text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.5rem]"
+        >
+          Your Desktop.{' '}
+          <span className="text-white/75">Your Atmosphere.</span>
+        </m.h1>
+
+        <m.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.12, ease }}
+          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg"
+        >
+          Bring your Windows desktop to life with smooth live wallpapers. Organize your library, customize video playback, and switch scenes in seconds.
+        </m.p>
+
+        <m.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.18, ease }}
+          className="mx-auto mt-9 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row"
+        >
+          <DownloadButton className="w-full sm:w-auto" />
+          <a
+            href="#showcase"
+            className="pill-btn group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium text-white/90 transition hover:border-white/25 hover:bg-white/[0.09] hover:text-white sm:w-auto"
+          >
+            Explore the App
+            <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+          </a>
+        </m.div>
+
+        <m.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.24, ease }}
+          className="mt-5 text-xs font-medium tracking-wide text-white/50 sm:text-sm"
+        >
+          Windows 10 &amp; 11 (64-bit) · Native .NET 8 &amp; WPF · {versionText(version)}
+        </m.p>
+
+        <m.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.28, ease }}
+          className="mt-12 text-left sm:mt-16"
+        >
+          <AppPreview src={SCREENS[0].src} alt={SCREENS[0].alt} priority />
         </m.div>
       </div>
     </section>

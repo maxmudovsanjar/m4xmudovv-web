@@ -1,31 +1,78 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { m, AnimatePresence } from 'motion/react'
 import { Download, Check, AlertCircle } from 'lucide-react'
 import { useRelease } from '../release'
 
 export default function DownloadButton({ className = '' }) {
   const [state, setState] = useState('idle')
+  const timers = useRef([])
   const { downloadUrl, releaseUrl, status } = useRelease()
-  const start = () => { setState('busy'); setTimeout(() => setState('done'), 1600); setTimeout(() => setState('idle'), 4500) }
-  const label = { idle: 'Download for Windows', busy: 'Starting download…', done: 'Download started' }[state]
-  if (status === 'missing') return (
-    <a href={releaseUrl} target="_blank" rel="noopener noreferrer" className={`glass inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] text-white/80 ${className}`}>
-      <AlertCircle size={18} />Installer unavailable · View release
-    </a>
-  )
+
+  useEffect(() => {
+    return () => {
+      timers.current.forEach(clearTimeout)
+    }
+  }, [])
+
+  const start = () => {
+    timers.current.forEach(clearTimeout)
+    setState('busy')
+    timers.current = [
+      setTimeout(() => setState('done'), 1400),
+      setTimeout(() => setState('idle'), 4200),
+    ]
+  }
+
+  const label = {
+    idle: 'Download for Windows',
+    busy: 'Starting download…',
+    done: 'Download started',
+  }[state]
+
+  if (status === 'missing') {
+    return (
+      <a
+        href={releaseUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`pill-btn inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] font-medium text-white/85 transition hover:border-white/25 hover:bg-white/[0.08] ${className}`}
+      >
+        <AlertCircle size={18} />
+        Installer unavailable · View release
+      </a>
+    )
+  }
+
   return (
-    <m.a href={downloadUrl} download onClick={start} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
-      className={`group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full bg-white px-7 py-3.5 text-[15px] font-medium text-black ${className}`}>
-      <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-black/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-      <span className="absolute bottom-0 left-0 h-[3px] bg-black/70" style={{ width: state === 'busy' ? '100%' : 0, transition: state === 'busy' ? 'width 1.6s linear' : 'none' }} />
+    <a
+      href={downloadUrl ?? releaseUrl}
+      {...(downloadUrl ? { download: true, onClick: start } : { target: '_blank', rel: 'noopener noreferrer' })}
+      className={`group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-black shadow-[0_8px_30px_-8px_rgba(255,255,255,0.35)] transition duration-200 hover:bg-white/90 active:scale-[0.99] ${className}`}
+    >
+      <span
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 h-[3px] bg-black/75"
+        style={{
+          width: state === 'busy' ? '100%' : 0,
+          transition: state === 'busy' ? 'width 1.4s linear' : 'none',
+        }}
+      />
       <span className="relative flex h-5 w-5 items-center justify-center">
         <AnimatePresence mode="wait" initial={false}>
-          <m.span key={state === 'done' ? 'c' : 'd'} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }} transition={{ duration: 0.2 }}>
-            {state === 'done' ? <Check size={18} /> : <Download size={18} className={state === 'busy' ? 'animate-bounce' : ''} />}
+          <m.span
+            key={state === 'done' ? 'c' : 'd'}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.16 }}
+          >
+            {state === 'done' ? <Check size={18} strokeWidth={2.2} /> : <Download size={18} strokeWidth={2} />}
           </m.span>
         </AnimatePresence>
       </span>
-      <span className="relative" aria-live="polite">{label}</span>
-    </m.a>
+      <span className="relative" aria-live="polite">
+        {label}
+      </span>
+    </a>
   )
 }

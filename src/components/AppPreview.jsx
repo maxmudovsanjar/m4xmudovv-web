@@ -1,9 +1,22 @@
-export default function AppPreview({ src, alt, float = true, priority = false }) {
+export default function AppPreview({ src, alt, priority = false }) {
   return (
-    <div className="relative">
-      <div aria-hidden="true" className="absolute -inset-16 -z-10 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,.09), transparent)' }} />
-      <div className={`${float ? 'float-y ' : ''}glass-flat rounded-[1.75rem] p-2 shadow-[0_40px_120px_-20px_rgba(255,255,255,0.14)]`}>
-        <img src={src} alt={alt} width="1600" height="900" decoding="async" loading={priority ? 'eager' : 'lazy'} className="block h-auto w-full rounded-[1.25rem]" />
+    <div className="relative mx-auto max-w-[1160px]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-10 -top-12 bottom-10 -z-10 rounded-full opacity-80"
+        style={{ background: 'radial-gradient(closest-side, rgba(255, 255, 255, 0.08), transparent)' }}
+      />
+      <div className="surface-elevated overflow-hidden rounded-2xl p-1.5 sm:rounded-[1.5rem] sm:p-2">
+        <img
+          src={src}
+          alt={alt}
+          width="1600"
+          height="900"
+          decoding="async"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          className="block aspect-video h-auto w-full rounded-xl object-cover sm:rounded-[1.1rem]"
+        />
       </div>
     </div>
   )

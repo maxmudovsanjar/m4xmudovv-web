@@ -1,17 +1,25 @@
 import { Send } from 'lucide-react'
-import { m } from 'motion/react'
 import Reveal from './Reveal'
 import Heading from './Heading'
 import { TELEGRAM_URL } from '../constants'
 
-const files = (p) => Array.from({ length: 10 }, (_, i) => `/wall/${p}${String(i + 1).padStart(2, '0')}.webp`)
+const files = (prefix) => Array.from({ length: 10 }, (_, i) => `/wall/${prefix}${String(i + 1).padStart(2, '0')}.webp`)
 
 function Marquee({ items, reverse = false }) {
   return (
     <div className="marquee-mask overflow-hidden" aria-hidden="true">
       <div className={`marquee flex w-max ${reverse ? 'marquee-rev' : ''}`}>
         {[...items, ...items].map((src, i) => (
-          <img key={i} src={src} alt="" width="280" height="114" loading="lazy" decoding="async" className="mr-4 h-[114px] w-[280px] shrink-0 rounded-2xl border border-white/10 object-cover" />
+          <img
+            key={i}
+            src={src}
+            alt=""
+            width="280"
+            height="114"
+            loading="lazy"
+            decoding="async"
+            className="mr-4 h-[106px] w-[260px] shrink-0 rounded-xl border border-white/10 object-cover sm:h-[114px] sm:w-[280px] sm:rounded-2xl"
+          />
         ))}
       </div>
     </div>
@@ -20,16 +28,27 @@ function Marquee({ items, reverse = false }) {
 
 export default function Wallpapers() {
   return (
-    <section id="wallpapers" className="cv-auto relative overflow-hidden py-28 sm:py-36">
+    <section id="wallpapers" className="cv-auto scroll-mt-24 relative overflow-hidden py-20 sm:py-28">
       <Reveal className="mx-auto max-w-2xl px-5 text-center">
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-white/45">Wallpapers</p>
-        <Heading className="text-4xl font-semibold tracking-tight sm:text-6xl">Get more wallpapers.</Heading>
-        <p className="mt-5 text-white/55">New wallpapers are shared on Telegram. Grab them there, then import them into m4xmudovv.</p>
-        <m.a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="glass-soft mt-9 inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] text-white transition hover:bg-white/10">
-          <Send size={17} strokeWidth={1.75} /> Open Telegram channel
-        </m.a>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Wallpapers</p>
+        <Heading className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-5xl">
+          Fresh wallpapers on Telegram.
+        </Heading>
+        <p className="mt-4 text-base leading-relaxed text-white/65 sm:text-lg">
+          New live wallpapers are shared regularly in our Telegram channel. Download what fits your setup and import it into m4xmudovv.
+        </p>
+        <a
+          href={TELEGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pill-btn mt-8 inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] font-medium text-white transition hover:border-white/25 hover:bg-white/[0.09]"
+        >
+          <Send size={16} strokeWidth={1.75} />
+          Open Telegram channel
+        </a>
       </Reveal>
-      <Reveal className="mt-16 space-y-4" y={40}>
+
+      <Reveal className="mt-14 space-y-4" y={16}>
         <Marquee items={files('a')} />
         <Marquee items={files('b')} reverse />
       </Reveal>
