@@ -44,11 +44,17 @@ export default function DownloadButton({ className = '' }) {
   }
 
   return (
-    <a
+    <m.a
       href={downloadUrl ?? releaseUrl}
       {...(downloadUrl ? { download: true, onClick: start } : { target: '_blank', rel: 'noopener noreferrer' })}
-      className={`group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-black shadow-[0_8px_30px_-8px_rgba(255,255,255,0.35)] transition duration-200 hover:bg-white/90 active:scale-[0.99] ${className}`}
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.985 }}
+      className={`group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-black shadow-[0_10px_34px_-8px_rgba(255,255,255,0.4)] transition-colors duration-200 hover:bg-white/92 ${className}`}
     >
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-black/10 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+      />
       <span
         aria-hidden="true"
         className="absolute bottom-0 left-0 h-[3px] bg-black/75"
@@ -73,6 +79,6 @@ export default function DownloadButton({ className = '' }) {
       <span className="relative" aria-live="polite">
         {label}
       </span>
-    </a>
+    </m.a>
   )
 }

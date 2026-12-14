@@ -1,6 +1,7 @@
 import { Github } from 'lucide-react'
 import Reveal from './Reveal'
 import Heading from './Heading'
+import Tilt from './Tilt'
 import DownloadButton from './DownloadButton'
 import { REPO_URL, LOGO_RATIO } from '../constants'
 import { useRelease, versionText } from '../release'
@@ -14,18 +15,18 @@ export default function Download() {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-0 h-72 w-[42rem] -translate-x-1/2"
-          style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.09), transparent)' }}
+          style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.11), transparent)' }}
         />
 
-        <div className="relative mx-auto mb-8 w-40 sm:w-48">
+        <Tilt max={14} sway className="relative mx-auto mb-8 w-40 sm:w-48">
           <img
             src="/logo-mark.webp"
             width="192"
             height={Math.round(192 / LOGO_RATIO)}
             alt="m4xmudovv logo"
-            className="mx-auto drop-shadow-[0_12px_36px_rgba(255,255,255,0.2)]"
+            className="float-y mx-auto drop-shadow-[0_14px_40px_rgba(255,255,255,0.24)]"
           />
-        </div>
+        </Tilt>
 
         <Heading className="relative text-3xl font-semibold tracking-[-0.025em] text-white sm:text-5xl">
           Make your desktop yours.

@@ -3,6 +3,7 @@ import { m, AnimatePresence } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Reveal from './Reveal'
 import Heading from './Heading'
+import Tilt from './Tilt'
 import { SCREENS } from '../constants'
 
 export default function Showcase() {
@@ -67,7 +68,12 @@ export default function Showcase() {
             })}
           </div>
 
-          <div className="relative mx-auto max-w-[1160px]">
+          <Tilt max={3.5} className="relative mx-auto max-w-[1160px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-12 -z-10 rounded-full"
+              style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.065), transparent)' }}
+            />
             <div className="surface-elevated overflow-hidden rounded-2xl p-1.5 sm:rounded-[1.5rem] sm:p-2">
               <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#090b0f] sm:rounded-[1.1rem]">
                 <AnimatePresence mode="wait">
@@ -88,7 +94,7 @@ export default function Showcase() {
                 </AnimatePresence>
               </div>
             </div>
-          </div>
+          </Tilt>
 
           <div className="mx-auto mt-6 flex max-w-2xl flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-center text-sm leading-relaxed text-white/65 sm:text-left">{cur.caption}</p>

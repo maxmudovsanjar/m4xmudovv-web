@@ -19,7 +19,7 @@ function useCanPlay() {
   return ok
 }
 
-const blob = 'radial-gradient(closest-side, rgba(255,255,255,.055), transparent)'
+const blob = 'radial-gradient(closest-side, rgba(255,255,255,.06), transparent)'
 
 export default function Background({ fx = true }) {
   const play = useCanPlay()
@@ -46,7 +46,7 @@ export default function Background({ fx = true }) {
           src={BG_VIDEO.poster}
           alt=""
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          className="absolute inset-0 h-full w-full object-cover opacity-32"
         />
       )}
       {BG_VIDEO && fx && play && late && (
@@ -59,7 +59,7 @@ export default function Background({ fx = true }) {
           preload="metadata"
           onCanPlay={() => setReady(true)}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-            ready ? 'opacity-35' : 'opacity-0'
+            ready ? 'opacity-38' : 'opacity-0'
           }`}
         >
           <source src={BG_VIDEO.webm} type="video/webm" />
@@ -67,7 +67,7 @@ export default function Background({ fx = true }) {
         </video>
       )}
       <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]">
-        <div className="grain absolute inset-0" />
+        <div className="grain grid-move absolute -inset-[280px]" />
       </div>
       <div className="drift absolute -left-40 -top-24 h-[38rem] w-[38rem]" style={{ background: blob }} />
       <div className="drift drift-b absolute -right-40 top-1/3 h-[34rem] w-[34rem]" style={{ background: blob }} />

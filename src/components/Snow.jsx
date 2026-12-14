@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react'
 
-// Subtle ambient snow behind page content (z-0, low opacity, pauses when tab hidden or reduced-motion enabled).
+// Natural falling snow rendered behind foreground content (z-0, 30 fps, varied depth/size/speed).
+// Pauses when the tab is hidden and respects prefers-reduced-motion and the footer Effects switch.
 export default function Snow() {
   const ref = useRef(null)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (motion.matches) return
     const c = ref.current
     const ctx = c?.getContext('2d')
     if (!c || !ctx) return
@@ -16,14 +18,18 @@ export default function Snow() {
     let last = 0
     let flakes = []
 
-    const mk = (top) => ({
-      x: Math.random() * w,
-      y: top ? -10 : Math.random() * h,
-      r: 0.7 + Math.random() * 1.4,
-      s: 0.2 + Math.random() * 0.45,
-      d: Math.random() * 6.28,
-      o: 0.14 + Math.random() * 0.22,
-    })
+    const mk = (top) => {
+      const depth = Math.random()
+      return {
+        x: Math.random() * w,
+        y: top ? -12 : Math.random() * h,
+        r: 0.75 + depth * 1.9,
+        s: 0.25 + depth * 0.65,
+        d: Math.random() * 6.283,
+        sway: 0.2 + Math.random() * 0.35,
+        o: 0.18 + depth * 0.34,
+      }
+    }
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.25)
@@ -32,25 +38,25 @@ export default function Snow() {
       c.width = w * dpr
       c.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const n = Math.round(Math.min(34, Math.max(14, w / 42)))
+      const n = Math.round(Math.min(52, Math.max(20, w / 28)))
       while (flakes.length < n) flakes.push(mk(false))
       flakes.length = n
     }
 
     const tick = (t) => {
       raf = requestAnimationFrame(tick)
-      if (document.hidden || t - last < 33) return
-      const k = Math.min((t - last) / 16.7, 3)
+      if (document.hidden || motion.matches || t - last < 33) return
+      const k = last ? Math.min((t - last) / 16.7, 3) : 1
       last = t
       ctx.clearRect(0, 0, w, h)
-      ctx.fillStyle = '#fff'
+      ctx.fillStyle = '#ffffff'
       for (const f of flakes) {
-        f.y += f.s * (0.6 + f.r * 0.35) * k
-        f.d += 0.008 * k
-        f.x += Math.sin(f.d) * 0.25 * k
-        if (f.y > h + 10) Object.assign(f, mk(true))
-        if (f.x < -10) f.x = w + 10
-        else if (f.x > w + 10) f.x = -10
+        f.y += f.s * (0.65 + f.r * 0.32) * k
+        f.d += 0.01 * k
+        f.x += Math.sin(f.d) * f.sway * k
+        if (f.y > h + 12) Object.assign(f, mk(true))
+        if (f.x < -12) f.x = w + 12
+        else if (f.x > w + 12) f.x = -12
         ctx.globalAlpha = f.o
         ctx.beginPath()
         ctx.arc(f.x, f.y, f.r, 0, 6.283)

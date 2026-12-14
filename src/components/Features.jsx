@@ -1,6 +1,7 @@
 import { Film, SlidersHorizontal, Library, Heart, FolderInput, Monitor } from 'lucide-react'
 import Reveal from './Reveal'
 import Heading from './Heading'
+import Tilt from './Tilt'
 
 const items = [
   {
@@ -51,28 +52,30 @@ export default function Features() {
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ Icon, title, description }, i) => (
           <Reveal key={title} delay={(i % 3) * 0.05} y={14} className="h-full">
-            <div
-              onMouseMove={(e) => {
-                const r = e.currentTarget.getBoundingClientRect()
-                e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
-                e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
-              }}
-              className="surface group relative flex h-full flex-col overflow-hidden rounded-2xl p-7 transition-colors duration-200 hover:border-white/20"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                style={{
-                  background:
-                    'radial-gradient(280px circle at var(--x,50%) var(--y,50%), rgba(255,255,255,0.065), transparent 65%)',
+            <Tilt max={4} className="h-full">
+              <div
+                onMouseMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect()
+                  e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
+                  e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
                 }}
-              />
-              <span className="relative mb-6 grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-white/[0.05] text-white/90">
-                <Icon size={20} strokeWidth={1.65} />
-              </span>
-              <h3 className="relative text-[17px] font-semibold tracking-[-0.01em] text-white">{title}</h3>
-              <p className="relative mt-2.5 text-sm leading-relaxed text-white/65">{description}</p>
-            </div>
+                className="surface group relative flex h-full flex-col overflow-hidden rounded-2xl p-7 transition-[border-color,box-shadow] duration-200 hover:border-white/22 hover:shadow-[0_24px_60px_-24px_rgba(255,255,255,0.12)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  style={{
+                    background:
+                      'radial-gradient(280px circle at var(--x,50%) var(--y,50%), rgba(255,255,255,0.075), transparent 65%)',
+                  }}
+                />
+                <span className="relative mb-6 grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-white/[0.05] text-white/90 transition-colors duration-200 group-hover:border-white/25 group-hover:bg-white/[0.08]">
+                  <Icon size={20} strokeWidth={1.65} />
+                </span>
+                <h3 className="relative text-[17px] font-semibold tracking-[-0.01em] text-white">{title}</h3>
+                <p className="relative mt-2.5 text-sm leading-relaxed text-white/65">{description}</p>
+              </div>
+            </Tilt>
           </Reveal>
         ))}
       </div>
