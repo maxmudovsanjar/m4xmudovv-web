@@ -1,13 +1,14 @@
 import Logo from './Logo'
 import { NAV, REPO_URL, TELEGRAM_URL } from '../constants'
 import { useRelease, versionText } from '../release'
+import { SnowDrift } from './Winter'
 
 export default function Footer({ onHelp, fx, onToggleFx }) {
   const { version } = useRelease()
 
   return (
-    <footer className="relative z-10 border-t border-white/10 px-5 py-12">
-      <div className="mx-auto flex max-w-[1160px] flex-col gap-8">
+    <footer className="relative z-10 border-t border-white/10 px-5 pb-32 pt-12 sm:pb-36">
+      <div className="relative z-10 mx-auto flex max-w-[1160px] flex-col gap-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
             <a href="#home" aria-label="m4xmudovv home">
@@ -56,6 +57,7 @@ export default function Footer({ onHelp, fx, onToggleFx }) {
           </button>
         </div>
       </div>
+      <SnowDrift />
     </footer>
   )
 }

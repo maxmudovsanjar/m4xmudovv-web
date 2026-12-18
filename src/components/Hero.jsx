@@ -3,6 +3,7 @@ import { ArrowRight, Heart, Monitor, Layers } from 'lucide-react'
 import DownloadButton from './DownloadButton'
 import AppPreview from './AppPreview'
 import Tilt from './Tilt'
+import { SnowCap } from './Winter'
 import { SCREENS } from '../constants'
 import { useRelease, versionText } from '../release'
 
@@ -72,10 +73,11 @@ export default function Hero() {
           <DownloadButton className="w-full sm:w-auto" />
           <a
             href="#showcase"
-            className="pill-btn group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium text-white/90 transition hover:border-white/25 hover:bg-white/[0.09] hover:text-white sm:w-auto"
+            className="pill-btn group relative inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium text-white/90 transition hover:border-white/25 hover:bg-white/[0.09] hover:text-white sm:w-auto"
           >
             Explore the App
             <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            <SnowCap seed="explore" h={7} inset={22} />
           </a>
         </m.div>
 

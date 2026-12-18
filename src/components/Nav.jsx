@@ -4,6 +4,7 @@ import { Menu, X, Send, Download } from 'lucide-react'
 import Logo from './Logo'
 import { NAV, TELEGRAM_URL } from '../constants'
 import { useRelease } from '../release'
+import { SnowCap, Icicles } from './Winter'
 
 const navLinkClass =
   'rounded-full px-3 py-1.5 text-sm text-white/70 transition-colors duration-200 hover:bg-white/[0.06] hover:text-white'
@@ -27,7 +28,7 @@ export default function Nav({ onHelp }) {
     <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
       <nav
         aria-label="Main"
-        className="nav-glass mx-auto flex h-14 max-w-[1160px] items-center justify-between rounded-full pl-4 pr-2 sm:pl-5"
+        className="nav-glass ice-edge relative mx-auto flex h-14 max-w-[1160px] items-center justify-between rounded-full pl-4 pr-2 sm:pl-5"
       >
         <a href="#home" aria-label="m4xmudovv home" className="shrink-0">
           <Logo size={28} />
@@ -63,10 +64,11 @@ export default function Nav({ onHelp }) {
           <a
             href={ctaHref}
             {...(hasInstaller ? { download: true } : { target: '_blank', rel: 'noopener noreferrer' })}
-            className="hidden items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-white/90 sm:inline-flex"
+            className="relative hidden items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-white/90 sm:inline-flex"
           >
             <Download size={15} strokeWidth={2} />
             {hasInstaller ? 'Download' : 'Releases'}
+            <SnowCap seed="nav-btn" h={5} inset={12} />
           </a>
 
           <button
@@ -79,6 +81,8 @@ export default function Nav({ onHelp }) {
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
+        <SnowCap seed="nav" h={7} inset={44} />
+        <Icicles seed="nav-ice" h={18} inset={46} hidden={open} />
       </nav>
 
       <AnimatePresence>
