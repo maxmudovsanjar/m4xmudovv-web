@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./winter.css";
+@import "./laptop.css";
 
 @theme {
   --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;

@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, lazy, Suspense } from 'react'
 import { MotionConfig, LazyMotion, domAnimation } from 'motion/react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import LaptopScroll from './components/LaptopScroll'
 import Features from './components/Features'
 import Showcase from './components/Showcase'
 import Wallpapers from './components/Wallpapers'
@@ -57,6 +58,7 @@ export default function App() {
           <Nav onHelp={openHelp} />
           <main className="relative z-10">
             <Hero />
+            <LaptopScroll />
             <Features />
             <Showcase />
             <Wallpapers />
