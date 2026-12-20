@@ -218,3 +218,16 @@ p {
     color: rgba(255, 255, 255, 0.85);
   }
 }
+
+/* Wallpaper strip: pauses on hover and the hovered picture grows a little */
+.marquee-img {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.marquee-img:hover {
+  z-index: 2;
+  transform: scale(1.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.9);
+}

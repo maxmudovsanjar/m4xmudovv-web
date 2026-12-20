@@ -3,7 +3,29 @@ import Reveal from './Reveal'
 import Heading from './Heading'
 import { TELEGRAM_URL } from '../constants'
 import { SnowCap } from './Winter'
-import Gallery from './Gallery'
+
+const files = (prefix) => Array.from({ length: 10 }, (_, i) => `/wall/${prefix}${String(i + 1).padStart(2, '0')}.webp`)
+
+function Marquee({ items, reverse = false }) {
+  return (
+    <div className="marquee-mask overflow-hidden py-3" aria-hidden="true">
+      <div className={`marquee flex w-max ${reverse ? 'marquee-rev' : ''}`}>
+        {[...items, ...items].map((src, i) => (
+          <img
+            key={i}
+            src={src}
+            alt=""
+            width="280"
+            height="114"
+            loading="lazy"
+            decoding="async"
+            className="marquee-img mr-4 h-[106px] w-[260px] shrink-0 rounded-xl border border-white/10 object-cover sm:h-[114px] sm:w-[280px] sm:rounded-2xl"
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function Wallpapers() {
   return (
@@ -28,8 +50,9 @@ export default function Wallpapers() {
         </a>
       </Reveal>
 
-      <Reveal y={16}>
-        <Gallery />
+      <Reveal className="mt-12 space-y-1" y={16}>
+        <Marquee items={files('a')} />
+        <Marquee items={files('b')} reverse />
       </Reveal>
     </section>
   )
