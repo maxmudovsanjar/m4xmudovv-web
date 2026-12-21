@@ -2,7 +2,6 @@ import { Send } from 'lucide-react'
 import Reveal from './Reveal'
 import Heading from './Heading'
 import { TELEGRAM_URL } from '../constants'
-import { SnowCap } from './Winter'
 
 // Strip pictures live in /public/wall (n01..n20). Replace the files to change them; keep ~2.4:1 crops.
 const files = (from) => Array.from({ length: 10 }, (_, i) => `/wall/n${String(from + i).padStart(2, '0')}.webp`)
@@ -30,7 +29,7 @@ function Marquee({ items, reverse = false }) {
 
 export default function Wallpapers() {
   return (
-    <section id="wallpapers" className="cv-auto scroll-mt-24 relative overflow-hidden py-20 sm:py-28">
+    <section id="wallpapers" className="cv-auto scroll-mt-24 relative overflow-hidden py-14 sm:py-20">
       <Reveal className="mx-auto max-w-2xl px-5 text-center">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Wallpapers</p>
         <Heading className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-5xl">
@@ -47,7 +46,6 @@ export default function Wallpapers() {
         >
           <Send size={16} strokeWidth={1.75} />
           Open Telegram channel
-          <SnowCap seed="tg-cta" h={7} inset={24} />
         </a>
       </Reveal>
 

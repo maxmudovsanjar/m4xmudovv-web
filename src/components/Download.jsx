@@ -11,7 +11,7 @@ export default function Download() {
   const { version, status } = useRelease()
 
   return (
-    <section id="download" className="cv-auto scroll-mt-24 px-5 py-16 sm:py-24">
+    <section id="download" className="cv-auto scroll-mt-24 px-5 py-12 sm:py-16">
       <Reveal className="relative mx-auto max-w-[1160px]">
         <div className="surface-elevated ice-edge relative overflow-hidden rounded-3xl px-6 py-16 text-center sm:px-12 sm:py-24">
         <FrostLayer size={170} delay={3} />

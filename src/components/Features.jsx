@@ -2,9 +2,7 @@ import { Film, SlidersHorizontal, Library, Heart, FolderInput, Monitor } from 'l
 import Reveal from './Reveal'
 import Heading from './Heading'
 import Tilt from './Tilt'
-import { SnowCap, FrostLayer } from './Winter'
 
-const FROZEN = new Set([1, 5])
 
 const items = [
   {
@@ -41,7 +39,7 @@ const items = [
 
 export default function Features() {
   return (
-    <section id="features" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-20 sm:py-28">
+    <section id="features" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-14 sm:py-20">
       <Reveal className="max-w-2xl">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Features</p>
         <Heading className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-5xl">
@@ -62,9 +60,8 @@ export default function Features() {
                   e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
                   e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
                 }}
-                className={`surface group relative flex h-full flex-col overflow-hidden rounded-2xl p-7 transition-[border-color,box-shadow] duration-200 hover:border-white/22 hover:shadow-[0_24px_60px_-24px_rgba(255,255,255,0.12)] ${FROZEN.has(i) ? 'ice-edge' : ''}`}
+                className={`surface group relative flex h-full flex-col overflow-hidden rounded-2xl p-7 transition-[border-color,box-shadow] duration-200 hover:border-white/22 hover:shadow-[0_24px_60px_-24px_rgba(255,255,255,0.12)]`}
               >
-                {FROZEN.has(i) && <FrostLayer delay={i * 1.7} size={110} />}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -79,7 +76,6 @@ export default function Features() {
                 <h3 className="relative text-[17px] font-semibold tracking-[-0.01em] text-white">{title}</h3>
                 <p className="relative mt-2.5 text-sm leading-relaxed text-white/65">{description}</p>
               </div>
-              <SnowCap seed={`feat-${i}`} h={9 + ((i * 5) % 7)} inset={12} />
             </Tilt>
           </Reveal>
         ))}

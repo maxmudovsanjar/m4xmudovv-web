@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import Reveal from './Reveal'
 import { useRelease } from '../release'
-import { SnowCap, FrostLayer, Icicles } from './Winter'
+import { FrostLayer } from './Winter'
 
 const fmt = (iso) =>
   iso ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : ''
@@ -10,7 +10,7 @@ export default function Releases() {
   const { status, version, publishedAt, releaseUrl, history } = useRelease()
 
   return (
-    <section id="releases" className="cv-auto scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:py-24">
+    <section id="releases" className="cv-auto scroll-mt-24 mx-auto max-w-[1160px] px-5 py-12 sm:py-16">
       <Reveal className="surface ice-edge relative rounded-3xl p-7 sm:p-11">
         <FrostLayer size={140} delay={6} />
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -70,8 +70,6 @@ export default function Releases() {
             </ul>
           </div>
         )}
-        <SnowCap seed="releases" h={15} inset={30} />
-        <Icicles seed="releases-ice" h={20} inset={80} />
       </Reveal>
     </section>
   )

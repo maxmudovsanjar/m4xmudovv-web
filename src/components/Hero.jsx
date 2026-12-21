@@ -1,7 +1,6 @@
 import { m } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import DownloadButton from './DownloadButton'
-import { SnowCap } from './Winter'
 import { useRelease, versionText } from '../release'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -10,7 +9,7 @@ export default function Hero() {
   const { version } = useRelease()
 
   return (
-    <section id="home" className="relative overflow-x-clip px-5 pb-16 pt-28 sm:pb-24 sm:pt-36">
+    <section id="home" className="relative overflow-x-clip px-5 pb-10 pt-28 sm:pb-12 sm:pt-36">
       <div className="mx-auto max-w-[1160px] text-center">
         <m.div
           initial={{ opacity: 0, y: 12 }}
@@ -68,7 +67,6 @@ export default function Hero() {
           >
             Explore the App
             <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-            <SnowCap seed="explore" h={7} inset={22} />
           </a>
         </m.div>
 

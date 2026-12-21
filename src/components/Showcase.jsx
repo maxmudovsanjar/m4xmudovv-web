@@ -5,7 +5,6 @@ import Reveal from './Reveal'
 import Heading from './Heading'
 import Tilt from './Tilt'
 import { SCREENS } from '../constants'
-import { SnowCap, FrostLayer, Icicles } from './Winter'
 
 export default function Showcase() {
   const [index, setIndex] = useState(0)
@@ -30,7 +29,7 @@ export default function Showcase() {
   }
 
   return (
-    <section id="showcase" className="cv-auto scroll-mt-24 relative px-5 py-20 sm:py-28">
+    <section id="showcase" className="cv-auto scroll-mt-24 relative px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-[1160px]">
         <Reveal className="mx-auto mb-10 max-w-2xl text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Inside the app</p>
@@ -75,8 +74,9 @@ export default function Showcase() {
               className="pointer-events-none absolute -inset-12 -z-10 rounded-full"
               style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.065), transparent)' }}
             />
-            <div className="surface-elevated ice-edge relative overflow-hidden rounded-2xl p-1.5 sm:rounded-[1.5rem] sm:p-2">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#090b0f] sm:rounded-[1.1rem]">
+            <div className="surface-elevated relative overflow-hidden rounded-2xl p-1.5 sm:rounded-[1.5rem] sm:p-2">
+              <div className="relative overflow-x-auto rounded-xl bg-[#090b0f] [-ms-overflow-style:none] [scrollbar-width:none] sm:overflow-hidden sm:rounded-[1.1rem] [&::-webkit-scrollbar]:hidden">
+                <div className="relative aspect-video w-full min-w-[800px] sm:min-w-0">
                 <AnimatePresence mode="wait">
                   <m.img
                     key={cur.id}
@@ -93,12 +93,11 @@ export default function Showcase() {
                     className="block h-full w-full object-cover"
                   />
                 </AnimatePresence>
+                </div>
               </div>
-              <FrostLayer size={120} delay={4} />
             </div>
-            <SnowCap seed="showcase-frame" h={20} inset={28} />
-            <Icicles seed="showcase-ice" h={18} inset={90} />
           </Tilt>
+          <p className="mt-3 text-center text-xs text-white/40 sm:hidden">Swipe sideways to see the full screen</p>
 
           <div className="mx-auto mt-6 flex max-w-2xl flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-center text-sm leading-relaxed text-white/65 sm:text-left">{cur.caption}</p>

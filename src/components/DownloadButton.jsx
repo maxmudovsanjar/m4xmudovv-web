@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { m, AnimatePresence } from 'motion/react'
 import { Download, Check, AlertCircle } from 'lucide-react'
 import { useRelease } from '../release'
-import { SnowCap } from './Winter'
 
 export default function DownloadButton({ className = '' }) {
   const [state, setState] = useState('idle')
@@ -62,7 +61,6 @@ export default function DownloadButton({ className = '' }) {
           }}
         />
       </span>
-      <SnowCap seed={`dl-${className.length}`} h={8} inset={20} />
       <span className="relative flex h-5 w-5 items-center justify-center">
         <AnimatePresence mode="wait" initial={false}>
           <m.span

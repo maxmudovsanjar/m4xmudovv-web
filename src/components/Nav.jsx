@@ -4,7 +4,7 @@ import { Menu, X, Send, Download } from 'lucide-react'
 import Logo from './Logo'
 import { NAV, TELEGRAM_URL } from '../constants'
 import { useRelease } from '../release'
-import { SnowCap, Icicles } from './Winter'
+import { SnowCap } from './Winter'
 
 const navLinkClass =
   'rounded-full px-3 py-1.5 text-sm text-white/70 transition-colors duration-200 hover:bg-white/[0.06] hover:text-white'
@@ -68,7 +68,6 @@ export default function Nav({ onHelp }) {
           >
             <Download size={15} strokeWidth={2} />
             {hasInstaller ? 'Download' : 'Releases'}
-            <SnowCap seed="nav-btn" h={5} inset={12} />
           </a>
 
           <button
@@ -82,7 +81,6 @@ export default function Nav({ onHelp }) {
           </button>
         </div>
         <SnowCap seed="nav" h={7} inset={44} />
-        <Icicles seed="nav-ice" h={18} inset={46} hidden={open} />
       </nav>
 
       <AnimatePresence>

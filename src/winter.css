@@ -53,7 +53,7 @@
   right: 0;
   bottom: 0;
   z-index: 0;
-  height: clamp(70px, 9vw, 130px);
+  height: clamp(44px, 5.5vw, 80px);
   overflow: hidden;
 }
 
