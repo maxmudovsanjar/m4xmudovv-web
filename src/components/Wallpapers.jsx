@@ -4,7 +4,8 @@ import Heading from './Heading'
 import { TELEGRAM_URL } from '../constants'
 import { SnowCap } from './Winter'
 
-const files = (prefix) => Array.from({ length: 10 }, (_, i) => `/wall/${prefix}${String(i + 1).padStart(2, '0')}.webp`)
+// Strip pictures live in /public/wall (n01..n20). Replace the files to change them; keep ~2.4:1 crops.
+const files = (from) => Array.from({ length: 10 }, (_, i) => `/wall/n${String(from + i).padStart(2, '0')}.webp`)
 
 function Marquee({ items, reverse = false }) {
   return (
@@ -51,8 +52,8 @@ export default function Wallpapers() {
       </Reveal>
 
       <Reveal className="mt-12 space-y-1" y={16}>
-        <Marquee items={files('a')} />
-        <Marquee items={files('b')} reverse />
+        <Marquee items={files(1)} />
+        <Marquee items={files(11)} reverse />
       </Reveal>
     </section>
   )

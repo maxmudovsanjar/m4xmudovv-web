@@ -43,7 +43,7 @@ export default function Releases() {
 
         {history.length > 0 && (
           <div className="mt-9 border-t border-white/10 pt-6">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Previous versions</p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Major releases</p>
             <ul className="divide-y divide-white/[0.08]">
               {history.map((h) => (
                 <li key={h.version}>
@@ -53,7 +53,10 @@ export default function Releases() {
                     rel="noopener noreferrer"
                     className="group flex items-center justify-between py-3 text-sm text-white/75 transition hover:text-white"
                   >
-                    <span className="font-medium tabular-nums">v{h.version}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="font-medium tabular-nums">v{h.version}</span>
+                      {h.label && <span className="rounded-full border border-white/10 px-2 py-0.5 text-[11px] text-white/50">{h.label}</span>}
+                    </span>
                     <span className="flex items-center gap-2 text-white/55 transition group-hover:text-white/80">
                       <span>{fmt(h.publishedAt)}</span>
                       <ArrowUpRight

@@ -10,7 +10,7 @@ export default function Hero() {
   const { version } = useRelease()
 
   return (
-    <section id="home" className="relative overflow-x-clip px-5 pb-8 pt-28 sm:pb-12 sm:pt-36">
+    <section id="home" className="relative overflow-x-clip px-5 pb-16 pt-28 sm:pb-24 sm:pt-36">
       <div className="mx-auto max-w-[1160px] text-center">
         <m.div
           initial={{ opacity: 0, y: 12 }}

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, lazy, Suspense } from 'react'
 import { MotionConfig, LazyMotion, domAnimation } from 'motion/react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import LaptopScroll from './components/LaptopScroll'
+import ScrollAmbient from './components/ScrollAmbient'
 import Features from './components/Features'
 import Showcase from './components/Showcase'
 import Wallpapers from './components/Wallpapers'
@@ -54,11 +54,11 @@ export default function App() {
             Skip to content
           </a>
           <Background fx={fx} />
+          {fx && <ScrollAmbient />}
           {SNOW && fx && <Snow />}
           <Nav onHelp={openHelp} />
           <main className="relative z-10">
             <Hero />
-            <LaptopScroll />
             <Features />
             <Showcase />
             <Wallpapers />
