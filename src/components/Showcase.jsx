@@ -5,6 +5,7 @@ import Reveal from './Reveal'
 import Heading from './Heading'
 import Tilt from './Tilt'
 import { SCREENS } from '../constants'
+import { SnowCap, FrostLayer, Icicles } from './Winter'
 
 export default function Showcase() {
   const [index, setIndex] = useState(0)
@@ -46,7 +47,7 @@ export default function Showcase() {
             role="tablist"
             aria-label="Application screens"
             onKeyDown={handleKeyDown}
-            className="surface mx-auto mb-8 flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1.5 sm:w-fit"
+            className="surface mx-auto mb-8 flex w-full max-w-full flex-wrap items-center justify-center gap-1 rounded-2xl p-1.5 sm:w-fit sm:flex-nowrap sm:rounded-full"
           >
             {SCREENS.map((s, i) => {
               const active = i === index
@@ -74,15 +75,15 @@ export default function Showcase() {
               className="pointer-events-none absolute -inset-12 -z-10 rounded-full"
               style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.065), transparent)' }}
             />
-            <div className="surface-elevated overflow-hidden rounded-2xl p-1.5 sm:rounded-[1.5rem] sm:p-2">
+            <div className="surface-elevated ice-edge relative overflow-hidden rounded-2xl p-1.5 sm:rounded-[1.5rem] sm:p-2">
               <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#090b0f] sm:rounded-[1.1rem]">
                 <AnimatePresence mode="wait">
                   <m.img
                     key={cur.id}
                     src={cur.src}
                     alt={cur.alt}
-                    width="1600"
-                    height="900"
+                    width="1024"
+                    height="576"
                     loading="lazy"
                     decoding="async"
                     initial={{ opacity: 0 }}
@@ -93,7 +94,10 @@ export default function Showcase() {
                   />
                 </AnimatePresence>
               </div>
+              <FrostLayer size={120} delay={4} />
             </div>
+            <SnowCap seed="showcase-frame" h={20} inset={28} />
+            <Icicles seed="showcase-ice" h={18} inset={90} />
           </Tilt>
 
           <div className="mx-auto mt-6 flex max-w-2xl flex-col items-center justify-between gap-4 sm:flex-row">

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { LATEST_DOWNLOAD_URL, RELEASES_URL } from './constants'
 
-const KEY = 'm4x-release-v1'
+const KEY = 'm4x-release-v2'
 const Ctx = createContext(null)
 const readCache = () => { try { return JSON.parse(localStorage.getItem(KEY)) } catch { return null } }
 

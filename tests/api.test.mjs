@@ -28,6 +28,22 @@ test('drafts and prereleases are ignored', async () => {
   const r = await run(ok([rel('v9.9.9', '2026-12-01T00:00:00Z', undefined, { draft: true }), rel('v4.0.0-beta', '2026-11-25T00:00:00Z', undefined, { prerelease: true }), rel('v3.2.0', '2026-11-20T10:00:00Z')]))
   assert.equal(r.body.version, '3.2.0')
 })
+test('filters out maintenance releases and keeps original + up to two milestones', async () => {
+  const r = await run(ok([
+    rel('v3.3.9', '2026-12-15T21:08:31Z'),
+    rel('v3.3.8', '2026-12-15T20:14:07Z'),
+    rel('v3.3.6', '2026-12-11T14:29:43Z'),
+    rel('v3.3.1', '2026-12-02T10:18:48Z'),
+    rel('v3.3.0', '2026-11-22T14:21:54Z'),
+    rel('v3.2.1', '2026-11-19T14:46:33Z'),
+    rel('v3.2.0', '2026-11-19T14:14:57Z'),
+    rel('v3.0.0', '2026-11-15T20:07:06Z'),
+    rel('v2.2.1', '2026-11-13T05:53:37Z'),
+    rel('v2.0.0', '2026-11-10T23:34:58Z'),
+  ]))
+  assert.equal(r.body.version, '3.3.9')
+  assert.deepEqual(r.body.history.map((h) => h.version), ['3.3.0', '3.0.0', '2.0.0'])
+})
 test('latest release without installer -> download is null', async () => {
   const r = await run(ok([rel('v3.3.0', '2026-12-02T00:00:00Z', ['notes.txt'])]))
   assert.equal(r.code, 200); assert.equal(r.body.version, '3.3.0'); assert.equal(r.body.download, null)

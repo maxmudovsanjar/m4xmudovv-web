@@ -2,6 +2,7 @@ import { Send } from 'lucide-react'
 import Reveal from './Reveal'
 import Heading from './Heading'
 import { TELEGRAM_URL } from '../constants'
+import { SnowCap } from './Winter'
 
 const files = (prefix) => Array.from({ length: 10 }, (_, i) => `/wall/${prefix}${String(i + 1).padStart(2, '0')}.webp`)
 
@@ -41,10 +42,11 @@ export default function Wallpapers() {
           href={TELEGRAM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="pill-btn mt-8 inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] font-medium text-white transition hover:border-white/25 hover:bg-white/[0.09]"
+          className="pill-btn relative mt-8 inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] font-medium text-white transition hover:border-white/25 hover:bg-white/[0.09]"
         >
           <Send size={16} strokeWidth={1.75} />
           Open Telegram channel
+          <SnowCap seed="tg-cta" h={7} inset={24} />
         </a>
       </Reveal>
 
