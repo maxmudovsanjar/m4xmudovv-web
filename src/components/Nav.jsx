@@ -15,6 +15,27 @@ export default function Nav({ onHelp }) {
   const ctaHref = downloadUrl ?? releaseUrl
   const hasInstaller = Boolean(downloadUrl)
 
+  const [active, setActive] = useState('')
+
+  // A section is "current" while it crosses a thin band in the upper middle of the screen.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const hash = `#${e.target.id}`
+          if (e.isIntersecting) setActive(hash)
+          else setActive((cur) => (cur === hash ? '' : cur))
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    )
+    for (const [, href] of NAV) {
+      const el = document.querySelector(href)
+      if (el) io.observe(el)
+    }
+    return () => io.disconnect()
+  }, [])
+
   useEffect(() => {
     if (!open) return
     const onKey = (e) => {
@@ -37,7 +58,11 @@ export default function Nav({ onHelp }) {
         <ul className="hidden items-center gap-1 lg:flex">
           {NAV.map(([label, href]) => (
             <li key={label}>
-              <a href={href} className={navLinkClass}>
+              <a
+                href={href}
+                aria-current={active === href ? 'true' : undefined}
+                className={`${navLinkClass} ${active === href ? 'bg-white/[0.09] !text-white' : ''}`}
+              >
                 {label}
               </a>
             </li>

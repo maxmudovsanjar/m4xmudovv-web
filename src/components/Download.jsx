@@ -35,7 +35,7 @@ export default function Download() {
           Make your desktop yours.
         </Heading>
         <p className="relative mx-auto mt-4 max-w-md text-base leading-relaxed text-white/65">
-          Free Windows installer. Quick setup, clean interface, and full control over your live wallpapers.
+          A free Windows installer, a quick setup, and full control over your live wallpapers.
         </p>
 
         <div className="relative mx-auto mt-9 flex max-w-sm flex-col items-center gap-4">

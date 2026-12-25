@@ -1,6 +1,6 @@
 import { Film, SlidersHorizontal, Library, Heart, FolderInput, Monitor } from 'lucide-react'
 import Reveal from './Reveal'
-import Heading from './Heading'
+import SectionHeader from './SectionHeader'
 import Tilt from './Tilt'
 import { SnowCap, FrostLayer } from './Winter'
 
@@ -10,47 +10,41 @@ const items = [
   {
     Icon: Film,
     title: 'Live Video Wallpapers',
-    description: 'Run smooth, looping video backgrounds directly on your Windows 10 & 11 desktop.',
+    description: 'Play smooth, looping videos as your background on Windows 10 and 11.',
   },
   {
     Icon: SlidersHorizontal,
     title: 'Playback & Fit Controls',
-    description: 'Adjust volume, playback speed, and screen fit mode right from the wallpaper inspector.',
+    description: 'Set the volume, playback speed, and screen fit from one side panel.',
   },
   {
     Icon: Library,
     title: 'Searchable Library',
-    description: 'Find any live wallpaper quickly and preview playback with timeline scrubbing before applying.',
+    description: 'Find any wallpaper in seconds and scrub through its preview before you apply it.',
   },
   {
     Icon: Heart,
     title: 'Favorites & Playlists',
-    description: 'Bookmark your favorite scenes and group live wallpapers into custom playlists.',
+    description: 'Save the scenes you love and group them into playlists for any mood.',
   },
   {
     Icon: FolderInput,
-    title: 'One-Click Local Import',
-    description: 'Import your own video files with automatic resolution, duration, and file-size details.',
+    title: 'Easy Local Import',
+    description: 'Add your own videos. Resolution, duration, and file size are detected for you.',
   },
   {
     Icon: Monitor,
     title: 'Clean Native Experience',
-    description: 'Built on .NET 8 and WPF for a responsive interface with built-in update checks.',
+    description: 'A responsive Windows app built with .NET 8 and WPF, with update checks built in.',
   },
 ]
 
 export default function Features() {
   return (
-    <section id="features" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-20 sm:py-28">
-      <Reveal className="max-w-2xl">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Features</p>
-        <Heading className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-5xl">
-          Built for live wallpapers.
-        </Heading>
-        <p className="mt-4 text-base leading-relaxed text-white/65 sm:text-lg">
-          Everything you need to manage, preview, and run animated desktop backgrounds without unnecessary bloat.
-        </p>
-      </Reveal>
+    <section id="features" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:py-24">
+      <SectionHeader eyebrow="Features" title="Everything your desktop needs." align="left">
+        Manage, preview, and play animated backgrounds in one focused app, without the clutter.
+      </SectionHeader>
 
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ Icon, title, description }, i) => (

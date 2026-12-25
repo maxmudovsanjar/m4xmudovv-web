@@ -47,6 +47,7 @@ p {
   background-size: 28px 28px;
 }
 
+@layer components {
 /* Consistent obsidian surfaces aligned with the desktop application UI */
 .surface {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.015) 100%), rgba(12, 14, 19, 0.88);
@@ -72,6 +73,7 @@ p {
   background: rgba(255, 255, 255, 0.055);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
 }
 
 /* Text glow and high-contrast gradient shine */
@@ -215,5 +217,104 @@ p {
   .shine {
     background: none;
     color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+/* Shared button motion: small lift on hover, press on click */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-lift {
+    transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .btn-lift:hover {
+    translate: 0 -2px;
+  }
+  .btn-lift:active {
+    translate: 0 0;
+  }
+}
+
+/* Wallpaper strip: hovered card grows in 3D, neighbours slide aside (transform only, no reflow) */
+.wp {
+  position: relative;
+  flex: none;
+  margin-right: 1rem;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wp-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0f1117;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.45s;
+}
+
+.wp-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(180px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.16), transparent 70%);
+  transition: opacity 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wp:hover {
+    z-index: 2;
+  }
+  .wp:hover .wp-card {
+    --s: 1.22;
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.9), 0 0 32px -8px rgba(200, 225, 255, 0.25);
+  }
+  .wp:hover .wp-card::after {
+    opacity: 1;
+  }
+  /* half of the extra width: 280px * 0.22 / 2 */
+  .wp:hover ~ .wp {
+    transform: translate3d(31px, 0, 0);
+  }
+  .wp:has(~ .wp:hover) {
+    transform: translate3d(-31px, 0, 0);
+  }
+}
+
+@media (hover: none) {
+  .wp:active .wp-card {
+    --s: 1.08;
+  }
+}
+
+/* Without the auto-scroll the strip must stay reachable by hand */
+.no-fx .marquee-mask {
+  overflow-x: auto;
+}
+
+/* Skeleton shown while a screenshot is still loading */
+.skeleton {
+  background: linear-gradient(100deg, #0b0d12 30%, #141821 50%, #0b0d12 70%);
+  background-size: 250% 100%;
+  animation: skeleton 1.6s linear infinite;
+}
+
+@keyframes skeleton {
+  to {
+    background-position: -250% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-mask {
+    overflow-x: auto;
+  }
+  .wp,
+  .wp-card {
+    transition: border-color 0.2s;
+    transform: none !important;
+  }
+  .skeleton {
+    animation: none;
   }
 }

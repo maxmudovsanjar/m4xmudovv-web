@@ -159,3 +159,15 @@ html:not(.no-fx) .nav-glass.ice-edge {
     opacity: 0.32;
   }
 }
+
+/* Reduced motion: keep the winter look, skip the movement */
+@media (prefers-reduced-motion: reduce) {
+  .wt-cap svg,
+  .wt-ice svg,
+  .wt-drift svg {
+    transition: none;
+  }
+  .wt-frost i {
+    display: none;
+  }
+}

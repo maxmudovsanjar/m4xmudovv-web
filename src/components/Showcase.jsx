@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { m, AnimatePresence } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Reveal from './Reveal'
-import Heading from './Heading'
+import SectionHeader from './SectionHeader'
 import Tilt from './Tilt'
 import { SCREENS } from '../constants'
 import { SnowCap, FrostLayer, Icicles } from './Winter'
@@ -10,6 +10,12 @@ import { SnowCap, FrostLayer, Icicles } from './Winter'
 export default function Showcase() {
   const [index, setIndex] = useState(0)
   const cur = SCREENS[index]
+
+  // Fetch the other screens as soon as someone reaches for the tabs, so switching never flashes.
+  const preload = () =>
+    SCREENS.forEach((s) => {
+      new Image().src = s.src
+    })
 
   const go = (next) => setIndex((next + SCREENS.length) % SCREENS.length)
 
@@ -30,23 +36,19 @@ export default function Showcase() {
   }
 
   return (
-    <section id="showcase" className="cv-auto scroll-mt-24 relative px-5 py-20 sm:py-28">
+    <section id="showcase" className="cv-auto scroll-mt-24 relative px-5 py-16 sm:py-24">
       <div className="mx-auto max-w-[1160px]">
-        <Reveal className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Inside the app</p>
-          <Heading className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-5xl">
-            Focused by design.
-          </Heading>
-          <p className="mt-4 text-base leading-relaxed text-white/65 sm:text-lg">
-            Browse your library, preview playback, and apply a live wallpaper in a few clicks.
-          </p>
-        </Reveal>
+        <SectionHeader eyebrow="Inside the app" title="Focused by design." className="mb-10">
+          Browse your library, preview a scene, and set it as your wallpaper in just a few clicks.
+        </SectionHeader>
 
         <Reveal>
           <div
             role="tablist"
             aria-label="Application screens"
             onKeyDown={handleKeyDown}
+            onPointerEnter={preload}
+            onFocus={preload}
             className="surface mx-auto mb-8 flex w-full max-w-full flex-wrap items-center justify-center gap-1 rounded-2xl p-1.5 sm:w-fit sm:flex-nowrap sm:rounded-full"
           >
             {SCREENS.map((s, i) => {
@@ -76,7 +78,7 @@ export default function Showcase() {
               style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.065), transparent)' }}
             />
             <div className="surface-elevated ice-edge relative overflow-hidden rounded-2xl p-1.5 sm:rounded-[1.5rem] sm:p-2">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#090b0f] sm:rounded-[1.1rem]">
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl skeleton sm:rounded-[1.1rem]">
                 <AnimatePresence mode="wait">
                   <m.img
                     key={cur.id}
@@ -86,10 +88,10 @@ export default function Showcase() {
                     height="576"
                     loading="lazy"
                     decoding="async"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
+                    initial={{ opacity: 0, scale: 1.015 }}
+                    animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.22 }}
+                    transition={{ duration: 0.25 }}
                     className="block h-full w-full object-cover"
                   />
                 </AnimatePresence>
@@ -107,7 +109,7 @@ export default function Showcase() {
                 type="button"
                 onClick={() => go(index - 1)}
                 aria-label="Previous screen"
-                className="pill-btn grid h-9 w-9 place-items-center rounded-full text-white/75 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                className="pill-btn btn-lift grid h-11 w-11 place-items-center rounded-full text-white/75 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
               >
                 <ChevronLeft size={16} />
               </button>
@@ -118,7 +120,7 @@ export default function Showcase() {
                 type="button"
                 onClick={() => go(index + 1)}
                 aria-label="Next screen"
-                className="pill-btn grid h-9 w-9 place-items-center rounded-full text-white/75 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                className="pill-btn btn-lift grid h-11 w-11 place-items-center rounded-full text-white/75 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
               >
                 <ChevronRight size={16} />
               </button>

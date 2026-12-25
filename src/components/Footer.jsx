@@ -14,29 +14,29 @@ export default function Footer({ onHelp, fx, onToggleFx }) {
             <a href="#home" aria-label="m4xmudovv home">
               <Logo size={24} />
             </a>
-            <p className="mt-2 text-xs text-white/50">Live Wallpaper Application for Windows 10 &amp; 11.</p>
+            <p className="mt-2 text-xs text-white/50">Live wallpapers for Windows 10 &amp; 11.</p>
           </div>
 
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/60">
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-white/60">
             {NAV.map(([label, href]) => (
               <li key={label}>
-                <a href={href} className="transition hover:text-white">
+                <a href={href} className="inline-block py-1.5 transition hover:text-white">
                   {label}
                 </a>
               </li>
             ))}
             <li>
-              <button type="button" onClick={onHelp} className="transition hover:text-white">
+              <button type="button" onClick={onHelp} className="inline-block py-1.5 transition hover:text-white">
                 Help
               </button>
             </li>
             <li>
-              <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">
+              <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 transition hover:text-white">
                 Telegram
               </a>
             </li>
             <li>
-              <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">
+              <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 transition hover:text-white">
                 GitHub
               </a>
             </li>

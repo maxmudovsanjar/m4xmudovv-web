@@ -34,7 +34,7 @@ export default function Releases() {
             href={releaseUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="pill-btn inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white transition hover:border-white/25 hover:bg-white/[0.09]"
+            className="pill-btn btn-lift inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white transition hover:border-white/25 hover:bg-white/[0.09]"
           >
             {status === 'fallback' ? 'View releases on GitHub' : 'Release notes'}
             <ArrowUpRight size={16} />

@@ -70,7 +70,7 @@ export default function Hero() {
           transition={{ duration: 0.55, delay: 0.2, ease }}
           className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg"
         >
-          Bring your Windows desktop to life with smooth live wallpapers. Organize your library, customize video playback, and switch scenes in seconds.
+          Turn your Windows desktop into a living scene. Organize your library, fine-tune playback, and switch wallpapers in seconds.
         </m.p>
 
         <m.div
@@ -82,7 +82,7 @@ export default function Hero() {
           <DownloadButton className="w-full sm:w-auto" />
           <a
             href="#showcase"
-            className="pill-btn group relative inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium text-white/90 transition hover:border-white/25 hover:bg-white/[0.09] hover:text-white sm:w-auto"
+            className="pill-btn btn-lift group relative inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium text-white/90 transition hover:border-white/25 hover:bg-white/[0.09] hover:text-white sm:w-auto"
           >
             Explore the App
             <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
